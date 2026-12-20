@@ -11,6 +11,7 @@ def client(tmp_path, monkeypatch):
     # Give every test an isolated database and upload directory.
     monkeypatch.setattr(database, "DB_PATH", tmp_path / "test.db")
     monkeypatch.setattr(main, "UPLOAD_DIR", tmp_path / "uploads")
+    monkeypatch.setattr(main, "UPLOADS_ENABLED", True)
     with TestClient(main.app) as test_client:
         yield test_client
 
@@ -141,3 +142,23 @@ def test_accept_utf8_text_file(client):
         files={"file": ("notes.txt", io.BytesIO("Semester notes".encode()), "text/plain")},
     )
     assert response.status_code == 200
+
+
+def test_uploads_are_disabled_by_default(monkeypatch, tmp_path):
+    monkeypatch.setattr(database, "DB_PATH", tmp_path / "disabled.db")
+    monkeypatch.setattr(main, "UPLOAD_DIR", tmp_path / "uploads")
+    monkeypatch.setattr(main, "UPLOADS_ENABLED", False)
+    with TestClient(main.app) as client:
+        response = client.post(
+            "/api/resources/upload",
+            data={"title": "Disabled upload"},
+            files={"file": ("notes.txt", io.BytesIO(b"sample"), "text/plain")},
+        )
+    assert response.status_code == 503
+
+
+def test_binary_signatures_are_interpreted_correctly():
+    assert main.validate_file_content(".jpg", b"\\xff\\xd8\\xffimage-data")
+    assert not main.validate_file_content(".jpg", b"\\\\xff\\\\xd8\\\\xff")
+    assert main.validate_file_content(".docx", b"PK\\x03\\x04package")
+    assert not main.validate_file_content(".docx", b"PK\\\\x03\\\\x04package")
