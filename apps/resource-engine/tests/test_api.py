@@ -115,3 +115,11 @@ def test_upload_rejects_blank_title(client):
     )
     assert response.status_code == 422
 
+def test_missing_resource_returns_404(client):
+    response = client.get("/api/resources/9999")
+    assert response.status_code == 404
+
+
+def test_missing_upload_returns_404(client):
+    response = client.get("/api/resources/9999/download")
+    assert response.status_code == 404
