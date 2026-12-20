@@ -14,6 +14,30 @@ APP_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = Path(os.getenv("UNIBUDDIES_UPLOAD_DIR", "uploads"))
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 ALLOWED_EXTENSIONS = {".pdf", ".doc", ".docx", ".ppt", ".pptx", ".xls", ".xlsx", ".csv", ".txt", ".png", ".jpg", ".jpeg"}
+OLE_SIGNATURE = bytes.fromhex("D0CF11E0A1B11AE1")
+PNG_SIGNATURE = bytes.fromhex("89504E470D0A1A0A")
+ZIP_SIGNATURES = (b"PK\\x03\\x04", b"PK\\x05\\x06", b"PK\\x07\\x08")
+
+
+def validate_file_content(extension: str, data: bytes) -> bool:
+    """Perform basic file-signature checks; this is not malware scanning."""
+    if extension == ".pdf":
+        return data.startswith(b"%PDF-")
+    if extension == ".png":
+        return data.startswith(PNG_SIGNATURE)
+    if extension in {".jpg", ".jpeg"}:
+        return data.startswith(b"\\xff\\xd8\\xff")
+    if extension in {".doc", ".ppt", ".xls"}:
+        return data.startswith(OLE_SIGNATURE)
+    if extension in {".docx", ".pptx", ".xlsx"}:
+        return data.startswith(ZIP_SIGNATURES)
+    if extension in {".txt", ".csv"}:
+        try:
+            data.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return False
+        return b"\\x00" not in data
+    return False
 
 app = FastAPI(title="UniBuddies Resource Engine", version="0.1.0")
 
@@ -122,6 +146,8 @@ async def upload_resource(
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "File exceeds 25 MB limit")
+    if not validate_file_content(extension, data):
+        raise HTTPException(415, "File content does not match the selected file type")
     digest = hashlib.sha256(data).hexdigest()
     with connect() as db:
         duplicate = db.execute("SELECT id FROM resources WHERE sha256=? AND sha256!=''", (digest,)).fetchone()
