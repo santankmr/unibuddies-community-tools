@@ -198,6 +198,8 @@ def get_resource(resource_id: int):
 
 @app.get("/api/resources/{resource_id}/download")
 def download_resource(resource_id: int):
+    if not UPLOADS_ENABLED:
+        raise HTTPException(503, "File downloads are disabled in this environment")
     with connect() as db:
         row = db.execute("SELECT * FROM resources WHERE id=?", (resource_id,)).fetchone()
     if not row or not row["stored_name"]:
