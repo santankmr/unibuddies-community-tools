@@ -98,3 +98,20 @@ def test_reject_file_over_size_limit(client):
         files={"file": ("large.pdf", io.BytesIO(oversized), "application/pdf")},
     )
     assert response.status_code == 413
+
+def test_link_rejects_blank_title(client):
+    response = client.post(
+        "/api/resources",
+        json={"title": "   ", "url": "https://example.com"},
+    )
+    assert response.status_code == 422
+
+
+def test_upload_rejects_blank_title(client):
+    response = client.post(
+        "/api/resources/upload",
+        data={"title": "   "},
+        files={"file": ("notes.pdf", io.BytesIO(b"%PDF-test"), "application/pdf")},
+    )
+    assert response.status_code == 422
+
