@@ -19,3 +19,9 @@ Until the missing safeguards are implemented and reviewed:
 - Do not assume that a successful upload means a file is safe to open or share.
 
 A public pilot must add authentication and authorisation, content-based file validation, malware scanning, request throttling, private storage, backup and retention controls, abuse reporting/takedown procedures, and a privacy review.
+
+## Upload validation status
+
+The prototype now performs basic signature checks for supported PDF, image, legacy Office, modern Office, TXT, and CSV uploads, in addition to extension and size checks. These checks reject some mislabeled or malformed files, but they are not comprehensive format validation and do not detect malware. Archive-based Office formats are not unpacked or inspected.
+
+Do not treat uploaded files as safe. A public pilot remains blocked until authentication and authorisation, malware scanning, rate limiting, private storage, operational monitoring, and a privacy review are in place.
