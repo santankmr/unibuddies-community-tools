@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import database, main
+from app.demo_data import seed_demo_data
 
 
 @pytest.fixture
@@ -193,3 +194,13 @@ def test_file_downloads_are_disabled_by_default(monkeypatch, tmp_path):
     with TestClient(main.app) as client:
         response = client.get("/api/resources/1/download")
     assert response.status_code == 503
+
+
+def test_demo_seed_is_repeatable(client):
+    assert seed_demo_data() == 5
+    assert seed_demo_data() == 0
+
+    response = client.get("/api/resources", params={"channel": "Demo dataset"})
+    assert response.status_code == 200
+    assert len(response.json()) == 5
+    assert all("Demo:" in item["title"] for item in response.json())
