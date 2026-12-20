@@ -25,7 +25,7 @@ uvicorn app.main:app --reload
 
 Open http://127.0.0.1:8000.
 
-Resource link submissions and file uploads are disabled by default. For isolated local development only, set `UNIBUDDIES_ENABLE_LINK_SUBMISSIONS=true` and/or `UNIBUDDIES_ENABLE_UPLOADS=true` before starting the app. Do not enable unauthenticated submissions or uploads on an internet-facing service.
+Resource link submissions, file uploads, and file downloads are disabled by default. For isolated local development only, set `UNIBUDDIES_ENABLE_LINK_SUBMISSIONS=true` and/or `UNIBUDDIES_ENABLE_UPLOADS=true` before starting the app. Do not enable unauthenticated submissions, uploads, or file access on an internet-facing service.
 
 ## Tests
 
