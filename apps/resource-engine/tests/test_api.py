@@ -158,7 +158,7 @@ def test_uploads_are_disabled_by_default(monkeypatch, tmp_path):
 
 
 def test_binary_signatures_are_interpreted_correctly():
-    assert main.validate_file_content(".jpg", b"\\xff\\xd8\\xffimage-data")
-    assert not main.validate_file_content(".jpg", b"\\\\xff\\\\xd8\\\\xff")
-    assert main.validate_file_content(".docx", b"PK\\x03\\x04package")
-    assert not main.validate_file_content(".docx", b"PK\\\\x03\\\\x04package")
+    assert main.validate_file_content(".jpg", b"\xff\xd8\xffimage-data")
+    assert not main.validate_file_content(".jpg", b"\\\xff\\\xd8\\\xff")
+    assert main.validate_file_content(".docx", b"PK\x03\x04package")
+    assert not main.validate_file_content(".docx", b"PK\\\x03\\\x04package")
