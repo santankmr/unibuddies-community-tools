@@ -31,7 +31,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-## Project status
+## Controlled pilot\n\nSee [the controlled student pilot protocol](docs/CONTROLLED_PILOT.md). The current prototype is for local, controlled evaluation only; it is not approved for public deployment or student file uploads.\n\n## Project status
 
 Implemented in this prototype: local SQLite catalogue, resource link creation, uploads, downloads, basic search and filters, API health check, and automated tests.
 
