@@ -56,3 +56,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [contributor invitation guide](do
 
 - [Controlled student pilot protocol](docs/CONTROLLED_PILOT.md)
 - [Claude for Open Source readiness assessment](docs/CLAUDE_FOR_OSS_READINESS.md)
+- [Claude for Open Source application draft — not submitted](docs/CLAUDE_FOR_OSS_APPLICATION_DRAFT.md)
