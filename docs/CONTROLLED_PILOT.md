@@ -17,11 +17,12 @@ Until those controls are implemented and reviewed, do not:
 ## Safe preparation that can happen now
 
 1. Run the app locally on a trusted device.
-2. Use only synthetic/demo resources created for testing, or links to materials that are already public and approved for sharing.
-3. Ask a small number of volunteers to try search and filtering while the operator is present.
-4. Do not ask volunteers to sign in or provide identifying details.
-5. Explain that this is an experimental prototype and that feedback is optional.
-6. Record feedback without names or contact details.
+2. From `apps/resource-engine`, run `python -m app.demo_data` to load five fictional metadata-only records. The command is safe to rerun.
+3. Use only synthetic/demo resources created for testing, or links to materials that are already public and approved for sharing.
+4. Ask a small number of volunteers to try search and filtering while the operator is present.
+5. Do not ask volunteers to sign in or provide identifying details.
+6. Explain that this is an experimental prototype and that feedback is optional.
+7. Record feedback without names or contact details.
 
 ## Suggested usability tasks
 
