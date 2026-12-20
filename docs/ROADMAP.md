@@ -8,10 +8,10 @@
 - [x] CI workflow and project documentation
 
 ## Phase 2 — Validation and safety
-- [ ] Test with a small group of consenting students
+- [x] Prepare a controlled pilot protocol\n- [ ] Test with a small group of consenting students
 - [ ] Gather feedback on search and metadata
 - [ ] Add authentication and role-based access
-- [ ] Add malware scanning and upload safeguards
+- [x] Add basic file-signature checks (not malware scanning)\n- [ ] Add malware scanning and remaining upload safeguards
 - [ ] Define retention, takedown and privacy processes
 
 ## Phase 3 — Integrations
