@@ -5,7 +5,7 @@ Open-source tools for organising and discovering academic resources shared by st
 ## Resource Engine (prototype)
 
 The first component is a lightweight resource catalogue. It supports:
-- Adding resources by external link or file upload (uploads are disabled by default)
+- Adding resources by external link or file upload (both submission endpoints are disabled by default)
 - Searching titles, descriptions and course metadata
 - Filtering by subject, institution and source channel
 - Downloading uploaded files in explicitly enabled local test environments
@@ -24,7 +24,7 @@ uvicorn app.main:app --reload
 
 Open http://127.0.0.1:8000.
 
-File uploads are disabled by default. For isolated local development only, set `UNIBUDDIES_ENABLE_UPLOADS=true` before starting the app. Do not enable unauthenticated uploads on an internet-facing service.
+Resource link submissions and file uploads are disabled by default. For isolated local development only, set `UNIBUDDIES_ENABLE_LINK_SUBMISSIONS=true` and/or `UNIBUDDIES_ENABLE_UPLOADS=true` before starting the app. Do not enable unauthenticated submissions or uploads on an internet-facing service.
 
 ## Tests
 
@@ -39,7 +39,7 @@ See [the controlled student pilot protocol](docs/CONTROLLED_PILOT.md). The curre
 
 ## Project status
 
-Implemented in this prototype: local SQLite catalogue, resource link creation, upload and download handlers (uploads disabled by default), basic search and filters, API health check, and automated tests.
+Implemented in this prototype: local SQLite catalogue, resource link creation, upload and download handlers (link submissions and uploads disabled by default), basic search and filters, API health check, and automated tests.
 
 Not implemented: authentication, permissions, malware scanning, cloud storage, Telegram/WhatsApp integrations, Google Drive sync, production backups, or production deployment. Do not use this prototype to store sensitive or private student information.
 
