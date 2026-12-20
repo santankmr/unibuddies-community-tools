@@ -10,7 +10,8 @@
 ## Phase 2 — Validation and safety
 - [x] Prepare a controlled pilot protocol
 - [x] Add basic file-signature checks (not malware scanning)
-- [x] Disable file uploads by default
+- [x] Disable link submissions, file uploads, and downloads by default
+- [x] Add repeatable synthetic demo resources for local walkthroughs
 - [ ] Test with a small group of consenting students using synthetic/public demo resources
 - [ ] Gather feedback on search and metadata
 - [ ] Add authentication and role-based access
