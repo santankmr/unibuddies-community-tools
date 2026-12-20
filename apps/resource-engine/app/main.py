@@ -3,7 +3,6 @@ import os
 import re
 import uuid
 from pathlib import Path
-from typing import Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
@@ -94,11 +93,14 @@ def list_resources(q: str = "", subject: str = "", institution: str = "", channe
 
 @app.post("/api/resources")
 def add_link(resource: ResourceLink):
+    title = clean(resource.title)
+    if not title or len(title) > 200:
+        raise HTTPException(422, "Title must contain 1 to 200 non-whitespace characters")
     with connect() as db:
         cursor = db.execute("""INSERT INTO resources
             (title,description,subject,institution,course,semester,source_channel,url)
             VALUES (?,?,?,?,?,?,?,?)""",
-            (clean(resource.title), clean(resource.description), clean(resource.subject),
+            (title, clean(resource.description), clean(resource.subject),
              clean(resource.institution), clean(resource.course), clean(resource.semester),
              clean(resource.source_channel), str(resource.url)))
         row = db.execute("SELECT * FROM resources WHERE id=?", (cursor.lastrowid,)).fetchone()
@@ -110,6 +112,9 @@ async def upload_resource(
     institution: str = Form(""), course: str = Form(""), semester: str = Form(""),
     source_channel: str = Form(""), file: UploadFile = File(...)
 ):
+    title = clean(title)
+    if not title or len(title) > 200:
+        raise HTTPException(422, "Title must contain 1 to 200 non-whitespace characters")
     original = Path(file.filename or "upload").name
     extension = Path(original).suffix.lower()
     if extension not in ALLOWED_EXTENSIONS:
@@ -124,16 +129,21 @@ async def upload_resource(
             raise HTTPException(409, f"Duplicate file already exists as resource {duplicate['id']}")
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     stored = f"{uuid.uuid4().hex}{extension}"
-    (UPLOAD_DIR / stored).write_bytes(data)
-    with connect() as db:
-        cursor = db.execute("""INSERT INTO resources
+    stored_path = UPLOAD_DIR / stored
+    stored_path.write_bytes(data)
+    try:
+        with connect() as db:
+            cursor = db.execute("""INSERT INTO resources
             (title,description,subject,institution,course,semester,source_channel,
              filename,stored_name,mime_type,size_bytes,sha256)
             VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
-            (clean(title), clean(description), clean(subject), clean(institution),
-             clean(course), clean(semester), clean(source_channel), original, stored,
-             file.content_type or "", len(data), digest))
-        return resource_dict(db.execute("SELECT * FROM resources WHERE id=?", (cursor.lastrowid,)).fetchone())
+                (title, clean(description), clean(subject), clean(institution),
+                 clean(course), clean(semester), clean(source_channel), original, stored,
+                 file.content_type or "", len(data), digest))
+            return resource_dict(db.execute("SELECT * FROM resources WHERE id=?", (cursor.lastrowid,)).fetchone())
+    except Exception:
+        stored_path.unlink(missing_ok=True)
+        raise
 
 @app.get("/api/resources/{resource_id}")
 def get_resource(resource_id: int):
