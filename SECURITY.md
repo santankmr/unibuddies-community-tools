@@ -10,7 +10,7 @@ Please do not publish exploitable vulnerabilities as public issues. Report suspe
 
 The upload handler enforces a 25 MB size limit, checks filename extensions, computes SHA-256 hashes for duplicate detection, and performs basic signature checks for supported PDF, image, Office, TXT, and CSV files. These checks reject some mismatched files but are not comprehensive format validation and do not detect malware. Office archive contents are not inspected, and the browser-supplied MIME type is not trusted as evidence of file safety.
 
-**File uploads are disabled by default.** They can be enabled with `UNIBUDDIES_ENABLE_UPLOADS=true` for isolated local development only. Do not enable unauthenticated uploads on an internet-facing service.
+**Resource link submissions, file uploads, and file downloads are disabled by default.** Link submissions can be enabled with `UNIBUDDIES_ENABLE_LINK_SUBMISSIONS=true`, and file uploads/downloads with `UNIBUDDIES_ENABLE_UPLOADS=true`, for isolated local development only. Do not enable unauthenticated writes or file access on an internet-facing service.
 
 ## Do not use this prototype for
 
