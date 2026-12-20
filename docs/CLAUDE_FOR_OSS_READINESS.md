@@ -60,9 +60,10 @@ I would use Claude as an engineering assistant for this open-source project: rev
 
 - Added a controlled pilot protocol and invitation guide.
 - Added contribution guidelines, issue forms, and a pull request template.
-- Added three scoped public issues for synthetic demo data, accessibility, and access-control architecture.
+- Added a repeatable five-record synthetic demo seed and closed its implementation issue. Added scoped public issues for accessibility and access-control architecture.
 - Corrected the full MIT license text; GitHub now identifies the repository as SPDX MIT.
 - Disabled unauthenticated link submissions, file uploads, and file downloads by default; local writes and file access require explicit opt-in.
+- Added five fictional, metadata-only demo records and an idempotent seed command.
 - Corrected and tested binary-signature checks and added download `nosniff` response headers.
 - GitHub Actions passed on the latest application-code commit.
 
