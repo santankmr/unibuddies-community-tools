@@ -15,6 +15,7 @@ APP_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = Path(os.getenv("UNIBUDDIES_UPLOAD_DIR", "uploads"))
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 UPLOADS_ENABLED = os.getenv("UNIBUDDIES_ENABLE_UPLOADS", "false").strip().lower() == "true"
+LINK_SUBMISSIONS_ENABLED = os.getenv("UNIBUDDIES_ENABLE_LINK_SUBMISSIONS", "false").strip().lower() == "true"
 ALLOWED_EXTENSIONS = {".pdf", ".doc", ".docx", ".ppt", ".pptx", ".xls", ".xlsx", ".csv", ".txt", ".png", ".jpg", ".jpeg"}
 OLE_SIGNATURE = bytes.fromhex("D0CF11E0A1B11AE1")
 PNG_SIGNATURE = bytes.fromhex("89504E470D0A1A0A")
@@ -72,11 +73,12 @@ def health():
         "status": "ok",
         "service": "unibuddies-resource-engine",
         "uploads_enabled": UPLOADS_ENABLED,
+        "link_submissions_enabled": LINK_SUBMISSIONS_ENABLED,
     }
 
 @app.get("/", response_class=HTMLResponse)
 def home():
-    return """<!doctype html><html><head><title>UniBuddies Resource Engine</title>
+    page = """<!doctype html><html><head><title>UniBuddies Resource Engine</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>body{font:16px system-ui;max-width:900px;margin:40px auto;padding:0 18px;color:#172033}
     input,textarea,button{box-sizing:border-box;padding:10px;margin:4px 0;border:1px solid #ccd2dc;border-radius:8px;max-width:100%}
@@ -106,6 +108,9 @@ def home():
     status.textContent='Resource uploaded successfully.';event.target.reset();await search();}
     catch(error){status.textContent=error.message;}});search();
     </script></body></html>"""
+    if not UPLOADS_ENABLED:
+        page = page.replace('<form id="upload">', '<p class="muted">File uploads are disabled in this environment.</p><form id="upload" hidden>')
+    return page
 
 @app.get("/api/resources")
 def list_resources(q: str = "", subject: str = "", institution: str = "", channel: str = ""):
@@ -125,6 +130,8 @@ def list_resources(q: str = "", subject: str = "", institution: str = "", channe
 
 @app.post("/api/resources")
 def add_link(resource: ResourceLink):
+    if not LINK_SUBMISSIONS_ENABLED:
+        raise HTTPException(503, "Link submissions are disabled in this environment")
     title = clean(resource.title)
     if not title or len(title) > 200:
         raise HTTPException(422, "Title must contain 1 to 200 non-whitespace characters")
