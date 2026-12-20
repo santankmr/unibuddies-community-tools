@@ -9,7 +9,7 @@ Official terms: https://www.anthropic.com/claude-for-oss-terms
 
 Anthropic's terms require all applicants to be individuals, at least 18 (or the higher local age of majority), resident in a supported location, with a GitHub account in good standing that is at least two years old, public open-source activity in the preceding 90 days, and maintenance or contribution to at least one OSI-approved-licensed project. The terms exclude Anthropic employees, contractors, agents, and immediate or household family members.
 
-The existing `santankmr` account was reported as created on 28 January 2024. That is older than two years as of this assessment date. Recent public commits to this repository are visible. The root `LICENSE` file contains the MIT License text. GitHub's repository API currently classifies the repository license as `NOASSERTION`, so machine-readable licence recognition should be rechecked before applying.
+The existing `santankmr` account was reported as created on 28 January 2024. That is older than two years as of this assessment date. Recent public commits to this repository are visible. The root `LICENSE` file now contains the full MIT License text, and GitHub's repository API recognises it as `MIT`.
 
 ## Published qualification routes
 
@@ -27,15 +27,15 @@ Anthropic may discount trivial, duplicative, automated, or otherwise inconsisten
 
 - Public repository: https://github.com/santankmr/unibuddies-community-tools
 - Repository is a very recent proof of concept, created 20 December 2026.
-- The project has a root MIT License text, but GitHub's API currently returns `NOASSERTION` for its machine-readable licence classification.
+- The root MIT License is now recognised by GitHub's repository API as SPDX `MIT`.
 - The project has no demonstrated package downloads or downstream software dependencies.
-- The project has no demonstrated external merged contributors.
+- The project has no merged pull requests and no demonstrated external merged contributors.
 - It does not have 100 merged PRs into repositories the maintainer does not own.
 - It is not a listed foundation or language project.
 - No OpenSSF criticality score of 0.4+ has been demonstrated.
 - UniBuddies community reach is project-reported at approximately 14,000 students across 20+ colleges and two universities. These figures have not been independently audited. They describe the student community, not software dependents, package downloads, or proven open-source ecosystem dependency.
 
-The code and documentation have been developed with substantial AI assistance under the project owner's direction. This should not be misrepresented as a record of independently authored human code contributions. Anthropic's terms say automated or insubstantial activity may be discounted.
+The 46 current commits are attributed to the repository owner account, but the code and documentation have been developed with substantial AI assistance under the project owner's direction. This should not be misrepresented as a record of independently authored human code contributions. Anthropic's terms say automated or insubstantial activity may be discounted.
 
 ## Honest application decision
 
@@ -54,3 +54,16 @@ This section is a factual draft, not evidence of qualification for the Ecosystem
 ## Draft: intended use of Claude
 
 I would use Claude as an engineering assistant for this open-source project: reviewing architecture and security decisions, improving automated tests, explaining unfamiliar code, drafting and checking technical documentation, and evaluating privacy-conscious integrations. The immediate priorities are authentication and access control, malware scanning, secure file handling, operational safeguards, and a controlled evaluation of resource discovery with consenting students. I would review generated changes, test them, and keep the project open to independent contributions.
+
+
+## Preparation completed on 21 December 2026
+
+- Added a controlled pilot protocol and invitation guide.
+- Added contribution guidelines, issue forms, and a pull request template.
+- Added three scoped public issues for synthetic demo data, accessibility, and access-control architecture.
+- Corrected the full MIT license text; GitHub now identifies the repository as SPDX MIT.
+- Disabled unauthenticated file uploads by default; uploads require explicit local opt-in.
+- Corrected and tested binary-signature checks and added download `nosniff` response headers.
+- GitHub Actions passed on the latest application-code commit.
+
+These are project preparation steps, not evidence that external contributors have joined or that students have used the prototype.
