@@ -1,0 +1,56 @@
+# Claude for Open Source — Readiness Assessment
+
+Last checked: 21 December 2026
+
+Official programme page: https://claude.com/contact-sales/claude-for-oss  
+Official terms: https://www.anthropic.com/claude-for-oss-terms
+
+## General requirements
+
+Anthropic's terms require all applicants to be individuals, at least 18 (or the higher local age of majority), resident in a supported location, with a GitHub account in good standing that is at least two years old, public open-source activity in the preceding 90 days, and maintenance or contribution to at least one OSI-approved-licensed project. The terms exclude Anthropic employees, contractors, agents, and immediate or household family members.
+
+The existing `santankmr` account was reported as created on 28 January 2024. That is older than two years as of this assessment date. Recent public commits to this repository are visible. The root `LICENSE` file contains the MIT License text. GitHub's repository API currently classifies the repository license as `NOASSERTION`, so machine-readable licence recognition should be rechecked before applying.
+
+## Published qualification routes
+
+At least one of these must be supported:
+- Maintainer/library author: 500+ dependent repositories, 100+ dependent packages, or 200,000+ combined monthly package downloads.
+- Core contributor: listed committer or maintainer on a recognised foundation or language project.
+- Active contributor: 100+ merged PRs into public repositories the applicant does not own in the preceding 12 months.
+- Community builder: 20+ unique external contributors with merged PRs to a repository the applicant maintains in the preceding 12 months.
+- Critical infrastructure: repository OpenSSF criticality score of 0.4+.
+- Discretionary Ecosystem Impact: the applicant maintains or significantly contributes to a project the open-source ecosystem meaningfully depends on.
+
+Anthropic may discount trivial, duplicative, automated, or otherwise inconsistent activity. Meeting a published threshold does not guarantee approval. Duplicate applications do not speed up review.
+
+## Current evidence for this repository
+
+- Public repository: https://github.com/santankmr/unibuddies-community-tools
+- Repository is a very recent proof of concept, created 20 December 2026.
+- The project has a root MIT License text, but GitHub's API currently returns `NOASSERTION` for its machine-readable licence classification.
+- The project has no demonstrated package downloads or downstream software dependencies.
+- The project has no demonstrated external merged contributors.
+- It does not have 100 merged PRs into repositories the maintainer does not own.
+- It is not a listed foundation or language project.
+- No OpenSSF criticality score of 0.4+ has been demonstrated.
+- UniBuddies community reach is project-reported at approximately 14,000 students across 20+ colleges and two universities. These figures have not been independently audited. They describe the student community, not software dependents, package downloads, or proven open-source ecosystem dependency.
+
+The code and documentation have been developed with substantial AI assistance under the project owner's direction. This should not be misrepresented as a record of independently authored human code contributions. Anthropic's terms say automated or insubstantial activity may be discounted.
+
+## Honest application decision
+
+**Do not submit yet.** The general account-age and recent-public-activity conditions appear to be met, but the available evidence does not currently establish a published qualification route. The discretionary route is not a substitute for evidence that the open-source ecosystem meaningfully depends on the project. The student community's size alone does not establish that dependency.
+
+Reassess only when there is real evidence such as independently contributed and reviewed PRs, demonstrable downstream software use, actual package downloads, or another qualifying ecosystem-dependency signal. Do not manufacture metrics, contributor counts, reciprocal PRs, or automated activity.
+
+## Draft: project reach and impact
+
+UniBuddies is a student community initiative focused on improving how students organise and discover academic resources. The community's own estimates indicate a potential reach of approximately 14,000 students across more than 20 colleges and two universities; these figures are project-reported and have not been independently audited.
+
+The open-source Resource Engine is an early prototype intended to reduce fragmentation across resource links and metadata. It provides a searchable local catalogue, subject and institution filters, duplicate detection, and a basic upload/download workflow. File uploads are disabled by default while security safeguards are incomplete. The repository currently has no demonstrated downstream software dependents, package downloads, or external merged contributors.
+
+This section is a factual draft, not evidence of qualification for the Ecosystem Impact Track. Update it only when independently verifiable usage and contribution evidence exists.
+
+## Draft: intended use of Claude
+
+I would use Claude as an engineering assistant for this open-source project: reviewing architecture and security decisions, improving automated tests, explaining unfamiliar code, drafting and checking technical documentation, and evaluating privacy-conscious integrations. The immediate priorities are authentication and access control, malware scanning, secure file handling, operational safeguards, and a controlled evaluation of resource discovery with consenting students. I would review generated changes, test them, and keep the project open to independent contributions.
