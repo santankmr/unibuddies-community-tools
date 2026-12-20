@@ -1,29 +1,39 @@
-# Claude for Open Source — Application Draft
+# Claude for Open Source — Final Application Copy
 
-**Status: prepared, not submitted. Do not submit until a qualifying track is supported by evidence.**
-
-Programme application: https://claude.com/open-source-max  
-Official programme overview: https://claude.com/contact-sales/claude-for-oss  
+Application portal: https://claude.com/open-source-max  
+Programme overview: https://claude.com/contact-sales/claude-for-oss  
 Official Terms: https://www.anthropic.com/claude-for-oss-terms
 
-## Field: How I plan to use Claude
+**Recommended application route:** Request discretionary consideration under the Ecosystem Impact Track. Do not select or claim a numeric Maintainer Track threshold that is not evidenced.
 
-I would use Claude as an engineering assistant for UniBuddies Community Tools. The immediate work is to improve the Resource Engine's architecture, test coverage, security, accessibility, and documentation. I would use Claude to review design choices, help investigate bugs, improve tests, and evaluate privacy-conscious integrations such as resource discovery workflows. Any AI-generated code or documentation would be reviewed, tested, and maintained by me. The project is experimental; file submissions and downloads remain disabled by default, and no student-facing public deployment is planned until the necessary security and privacy controls are in place.
+## GitHub account and repository fields
 
-## Field: Why I qualify (draft only — not currently supported)
+- GitHub handle: `santankmr`
+- Repository: https://github.com/santankmr/unibuddies-community-tools
+- Licence: MIT (recognised by GitHub)
+- Account age: the existing account was reported as created on 28 January 2024; confirm it remains in good standing when signing in.
+- Use the email associated with the GitHub account for the application and activation email.
 
-UniBuddies is a student community initiative focused on helping students organise and discover academic resources. The community's own estimates indicate a potential reach of approximately 14,000 students across more than 20 colleges and two universities. These are project-reported figures and have not been independently audited.
+## Form field: Tell us about the project's reach and impact
 
-I maintain the public, MIT-licensed UniBuddies Community Tools repository. Its first component, the Resource Engine, is an early prototype for a searchable academic-resource catalogue with subject and institution filters, duplicate detection, local synthetic demo data, and basic resource APIs. The repository includes automated tests, contribution guidance, security documentation, and a controlled pilot protocol. Link submissions, uploads, and downloads are disabled by default.
+UniBuddies is an education-focused student community initiative built around a practical problem: academic resources are shared across many disconnected channels, making useful notes, previous-year question papers, study material and course resources difficult to discover, organise and reuse.
 
-**Important qualification gap:** the repository was created on 20 December 2026 and currently has no demonstrated downstream software dependents, public package downloads, external human contributors with merged pull requests, or OpenSSF criticality score of 0.4+. Four merged dependency-update pull requests were authored by Dependabot and are not being claimed as independent human community contributions. The student community's reported reach is not the same as software ecosystem dependency.
+The existing UniBuddies community has a project-reported potential reach of approximately 14,000 students across more than 20 colleges and two universities. These are community estimates, not independently audited active-user or software-adoption figures. The initiative has developed around students' real resource-sharing needs and uses existing community channels, including its website, messaging communities and shared drives.
 
-This text is retained as a working draft only. It does not establish eligibility under the Maintainer Track or the discretionary Ecosystem Impact Track. Submit only after current evidence supports at least one programme qualification route.
+I am building UniBuddies Community Tools as an open-source software foundation for this initiative. The first component, the Resource Engine, is a public MIT-licensed prototype with a searchable local catalogue, subject and institution filters, resource metadata, duplicate-file detection, API endpoints, automated tests and synthetic demo data. The repository also includes contributor guidance, security documentation and a controlled-pilot plan. Resource submissions and file access are disabled by default while security safeguards are incomplete.
 
-## Before submission
+Our ambition is to make the underlying tools reusable beyond one student group: a modular resource layer that universities, student societies and education communities can adapt for their own resource catalogues and, over time, approved integrations, document workflows and AI-assisted discovery.
 
-- Re-check the current terms and eligibility thresholds on Anthropic's official pages.
-- Personally confirm account good standing, age, legal residency/location eligibility, and excluded-relationship requirements.
-- Verify all public contribution records and any claimed external contributors or downstream dependents.
-- Do not count bot activity, AI-assisted owner commits, stars, or student community reach as qualification thresholds unless Anthropic's published criteria expressly support that evidence.
-- Do not submit duplicates or artificial activity to inflate metrics.
+I am requesting discretionary consideration rather than claiming that the project currently meets the programme's numerical maintainer or contributor thresholds. The software is at an early stage: it has not yet demonstrated downstream software dependents, public package downloads, or external human contributors with merged pull requests, and a student pilot has not yet been completed. The community's reported reach should not be confused with verified software adoption. I believe the initiative is worth evaluating because it starts with a real education-community need and has a path toward reusable open-source tools for a broader university ecosystem.
+
+## Form field: How will you use the subscription for your project?
+
+I would use Claude personally as my day-to-day engineering partner to take UniBuddies Community Tools from a working prototype toward a secure, modular and maintainable open-source platform. The immediate priorities are architecture review, authentication and role-based access, secure file handling, malware-scanning integration, privacy safeguards, accessibility and stronger automated testing.
+
+I would then use Claude to help build and validate modular integrations for approved resource sources, improve metadata extraction and AI-assisted tagging, develop more useful search and discovery workflows, and design document-generation capabilities that could support university-specific use cases. I would use Claude Code and the conversational tools to understand unfamiliar code, investigate bugs, review pull requests, write tests, improve technical documentation and maintain a clear public roadmap.
+
+My goal for the six-month period would be to deliver a safer Resource Engine, documented integration interfaces, a reliable test suite, and a properly controlled evaluation with consenting students or university partners. I would review and test generated changes, keep the work public under the project's open-source licence, and invite independent developers to contribute. I understand the subscription is individual and non-transferable; I would use it myself as the maintainer and would not share account access.
+
+## Submission notes for the applicant
+
+This is a good-faith discretionary request, not a claim that a published numerical threshold has been met. Anthropic makes the final decision in its discretion. Before submitting, personally confirm all general eligibility conditions, including age, supported legal residence, GitHub account good standing and age, recent public activity, OSI-licensed project contribution, and the Anthropic employee/contractor/household exclusion. Submit once only.
