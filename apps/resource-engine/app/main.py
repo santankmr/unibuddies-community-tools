@@ -13,10 +13,11 @@ from .database import connect, initialise
 APP_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = Path(os.getenv("UNIBUDDIES_UPLOAD_DIR", "uploads"))
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+UPLOADS_ENABLED = os.getenv("UNIBUDDIES_ENABLE_UPLOADS", "false").strip().lower() == "true"
 ALLOWED_EXTENSIONS = {".pdf", ".doc", ".docx", ".ppt", ".pptx", ".xls", ".xlsx", ".csv", ".txt", ".png", ".jpg", ".jpeg"}
 OLE_SIGNATURE = bytes.fromhex("D0CF11E0A1B11AE1")
 PNG_SIGNATURE = bytes.fromhex("89504E470D0A1A0A")
-ZIP_SIGNATURES = (b"PK\\x03\\x04", b"PK\\x05\\x06", b"PK\\x07\\x08")
+ZIP_SIGNATURES = (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
 
 
 def validate_file_content(extension: str, data: bytes) -> bool:
@@ -26,7 +27,7 @@ def validate_file_content(extension: str, data: bytes) -> bool:
     if extension == ".png":
         return data.startswith(PNG_SIGNATURE)
     if extension in {".jpg", ".jpeg"}:
-        return data.startswith(b"\\xff\\xd8\\xff")
+        return data.startswith(b"\xff\xd8\xff")
     if extension in {".doc", ".ppt", ".xls"}:
         return data.startswith(OLE_SIGNATURE)
     if extension in {".docx", ".pptx", ".xlsx"}:
@@ -36,7 +37,7 @@ def validate_file_content(extension: str, data: bytes) -> bool:
             data.decode("utf-8-sig")
         except UnicodeDecodeError:
             return False
-        return b"\\x00" not in data
+        return b"\x00" not in data
     return False
 
 app = FastAPI(title="UniBuddies Resource Engine", version="0.1.0")
@@ -136,6 +137,8 @@ async def upload_resource(
     institution: str = Form(""), course: str = Form(""), semester: str = Form(""),
     source_channel: str = Form(""), file: UploadFile = File(...)
 ):
+    if not UPLOADS_ENABLED:
+        raise HTTPException(503, "File uploads are disabled in this environment")
     title = clean(title)
     if not title or len(title) > 200:
         raise HTTPException(422, "Title must contain 1 to 200 non-whitespace characters")
@@ -188,4 +191,9 @@ def download_resource(resource_id: int):
     path = UPLOAD_DIR / row["stored_name"]
     if not path.is_file():
         raise HTTPException(404, "File is missing from storage")
-    return FileResponse(path, filename=row["filename"], media_type=row["mime_type"] or "application/octet-stream")
+    return FileResponse(
+        path,
+        filename=row["filename"],
+        media_type=row["mime_type"] or "application/octet-stream",
+        headers={"X-Content-Type-Options": "nosniff"},
+    )
