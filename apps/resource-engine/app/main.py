@@ -1,0 +1,140 @@
+import hashlib
+import os
+import re
+import uuid
+from pathlib import Path
+from typing import Optional
+
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse
+from pydantic import BaseModel, HttpUrl
+
+from .database import connect, initialise
+
+APP_DIR = Path(__file__).resolve().parent
+UPLOAD_DIR = Path(os.getenv("UNIBUDDIES_UPLOAD_DIR", "uploads"))
+MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+ALLOWED_EXTENSIONS = {".pdf", ".doc", ".docx", ".ppt", ".pptx", ".xls", ".xlsx", ".csv", ".txt", ".png", ".jpg", ".jpeg"}
+
+app = FastAPI(title="UniBuddies Resource Engine", version="0.1.0")
+
+@app.on_event("startup")
+def startup():
+    initialise()
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+class ResourceLink(BaseModel):
+    title: str
+    description: str = ""
+    subject: str = ""
+    institution: str = ""
+    course: str = ""
+    semester: str = ""
+    source_channel: str = ""
+    url: HttpUrl
+
+def clean(value: str) -> str:
+    return re.sub(r"\s+", " ", value or "").strip()
+
+def resource_dict(row):
+    return dict(row)
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok", "service": "unibuddies-resource-engine"}
+
+@app.get("/", response_class=HTMLResponse)
+def home():
+    return """<!doctype html><html><head><title>UniBuddies Resource Engine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>body{font:16px system-ui;max-width:900px;margin:40px auto;padding:0 18px;color:#172033}
+    input,button{padding:10px;margin:4px;border:1px solid #ccd2dc;border-radius:8px}
+    button{background:#172033;color:white;cursor:pointer}li{padding:8px 0;border-bottom:1px solid #eee}
+    .muted{color:#667085}</style></head><body><h1>UniBuddies Resource Engine</h1>
+    <p class="muted">A prototype catalogue for shared academic resources.</p>
+    <input id="q" placeholder="Search notes, subjects, courses..." size="36"><button onclick="search()">Search</button>
+    <ul id="results"></ul><script>
+    async function search(){const q=document.getElementById('q').value;const r=await fetch('/api/resources?q='+encodeURIComponent(q));const d=await r.json();
+    document.getElementById('results').innerHTML=d.map(x=>'<li><b>'+esc(x.title)+'</b><br>'+esc(x.description||'')+
+    (x.url?'<br><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open resource</a>':'')+
+    (x.filename?'<br><a href="/api/resources/'+x.id+'/download">Download '+esc(x.filename)+'</a>':'')+'</li>').join('')||'<li>No resources found.</li>';}
+    function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}search();
+    </script></body></html>"""
+
+@app.get("/api/resources")
+def list_resources(q: str = "", subject: str = "", institution: str = "", channel: str = ""):
+    sql = "SELECT * FROM resources WHERE 1=1"
+    params = []
+    if q:
+        term = f"%{clean(q)}%"
+        sql += " AND (title LIKE ? OR description LIKE ? OR course LIKE ? OR subject LIKE ?)"
+        params.extend([term, term, term, term])
+    for column, value in (("subject", subject), ("institution", institution), ("source_channel", channel)):
+        if value:
+            sql += f" AND {column} = ?"
+            params.append(value)
+    sql += " ORDER BY created_at DESC, id DESC"
+    with connect() as db:
+        return [resource_dict(row) for row in db.execute(sql, params).fetchall()]
+
+@app.post("/api/resources")
+def add_link(resource: ResourceLink):
+    with connect() as db:
+        cursor = db.execute("""INSERT INTO resources
+            (title,description,subject,institution,course,semester,source_channel,url)
+            VALUES (?,?,?,?,?,?,?,?)""",
+            (clean(resource.title), clean(resource.description), clean(resource.subject),
+             clean(resource.institution), clean(resource.course), clean(resource.semester),
+             clean(resource.source_channel), str(resource.url)))
+        row = db.execute("SELECT * FROM resources WHERE id=?", (cursor.lastrowid,)).fetchone()
+        return resource_dict(row)
+
+@app.post("/api/resources/upload")
+async def upload_resource(
+    title: str = Form(...), description: str = Form(""), subject: str = Form(""),
+    institution: str = Form(""), course: str = Form(""), semester: str = Form(""),
+    source_channel: str = Form(""), file: UploadFile = File(...)
+):
+    original = Path(file.filename or "upload").name
+    extension = Path(original).suffix.lower()
+    if extension not in ALLOWED_EXTENSIONS:
+        raise HTTPException(415, "Unsupported file type")
+    data = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "File exceeds 25 MB limit")
+    digest = hashlib.sha256(data).hexdigest()
+    with connect() as db:
+        duplicate = db.execute("SELECT id FROM resources WHERE sha256=? AND sha256!=''", (digest,)).fetchone()
+        if duplicate:
+            raise HTTPException(409, f"Duplicate file already exists as resource {duplicate['id']}")
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    stored = f"{uuid.uuid4().hex}{extension}"
+    (UPLOAD_DIR / stored).write_bytes(data)
+    with connect() as db:
+        cursor = db.execute("""INSERT INTO resources
+            (title,description,subject,institution,course,semester,source_channel,
+             filename,stored_name,mime_type,size_bytes,sha256)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (clean(title), clean(description), clean(subject), clean(institution),
+             clean(course), clean(semester), clean(source_channel), original, stored,
+             file.content_type or "", len(data), digest))
+        return resource_dict(db.execute("SELECT * FROM resources WHERE id=?", (cursor.lastrowid,)).fetchone())
+
+@app.get("/api/resources/{resource_id}")
+def get_resource(resource_id: int):
+    with connect() as db:
+        row = db.execute("SELECT * FROM resources WHERE id=?", (resource_id,)).fetchone()
+    if not row:
+        raise HTTPException(404, "Resource not found")
+    return resource_dict(row)
+
+@app.get("/api/resources/{resource_id}/download")
+def download_resource(resource_id: int):
+    with connect() as db:
+        row = db.execute("SELECT * FROM resources WHERE id=?", (resource_id,)).fetchone()
+    if not row or not row["stored_name"]:
+        raise HTTPException(404, "Uploaded file not found")
+    path = UPLOAD_DIR / row["stored_name"]
+    if not path.is_file():
+        raise HTTPException(404, "File is missing from storage")
+    return FileResponse(path, filename=row["filename"], media_type=row["mime_type"] or "application/octet-stream")
