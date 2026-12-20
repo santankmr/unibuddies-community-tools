@@ -49,4 +49,9 @@ UniBuddies is a student community initiative. Community reach figures and instit
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The project is released under the MIT License.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [contributor invitation guide](docs/CONTRIBUTOR_INVITE.md). Good starting tasks are listed in the [open issues](https://github.com/santankmr/unibuddies-community-tools/issues). The project is released under the MIT License.
+
+## Project and programme notes
+
+- [Controlled student pilot protocol](docs/CONTROLLED_PILOT.md)
+- [Claude for Open Source readiness assessment](docs/CLAUDE_FOR_OSS_READINESS.md)
