@@ -32,7 +32,7 @@ Anthropic may discount trivial, duplicative, automated, or otherwise inconsisten
 - Four pull requests have been merged, all authored by `dependabot[bot]` for routine dependency updates (Actions checkout, pytest, FastAPI, and python-multipart). These are automated maintenance updates, not evidence of 20 unique external human contributors.
 - Three other Dependabot PRs were closed without merging because the tested updates were applied directly to the main branch or became redundant after other merges.
 - There are currently no demonstrated non-bot external contributors with merged PRs. The repository has no stars, forks, or subscribers in the latest repository metadata check.
-- It does not have 100 merged PRs into repositories the maintainer does not own.
+- A public GitHub pull-request search for merged PRs authored by `santankmr` returned no results in the connected GitHub view; the 100-merged-PR Active Contributor route is therefore not demonstrated.
 - It is not a listed foundation or language project.
 - No OpenSSF criticality score of 0.4+ has been demonstrated.
 - UniBuddies community reach is project-reported at approximately 14,000 students across 20+ colleges and two universities. These figures have not been independently audited. They describe the student community, not software dependents, package downloads, or proven open-source ecosystem dependency.
