@@ -184,3 +184,12 @@ def test_home_explains_uploads_are_disabled_by_default(monkeypatch, tmp_path):
     assert response.status_code == 200
     assert "File uploads are disabled in this environment." in response.text
     assert '<form id="upload" hidden>' in response.text
+
+
+def test_file_downloads_are_disabled_by_default(monkeypatch, tmp_path):
+    monkeypatch.setattr(database, "DB_PATH", tmp_path / "downloads-disabled.db")
+    monkeypatch.setattr(main, "UPLOAD_DIR", tmp_path / "uploads")
+    monkeypatch.setattr(main, "UPLOADS_ENABLED", False)
+    with TestClient(main.app) as client:
+        response = client.get("/api/resources/1/download")
+    assert response.status_code == 503
