@@ -19,6 +19,7 @@ This is an early proof of concept, not a production student platform.
 cd apps/resource-engine
 python -m venv .venv
 pip install -r requirements.txt
+python -m app.demo_data
 uvicorn app.main:app --reload
 ```
 
