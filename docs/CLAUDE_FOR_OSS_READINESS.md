@@ -29,7 +29,9 @@ Anthropic may discount trivial, duplicative, automated, or otherwise inconsisten
 - Repository is a very recent proof of concept, created 20 December 2026.
 - The root MIT License is now recognised by GitHub's repository API as SPDX `MIT`.
 - The project has no demonstrated package downloads or downstream software dependencies.
-- The project has no merged pull requests and no demonstrated external merged contributors.
+- Four pull requests have been merged, all authored by `dependabot[bot]` for routine dependency updates (Actions checkout, pytest, FastAPI, and python-multipart). These are automated maintenance updates, not evidence of 20 unique external human contributors.
+- Three other Dependabot PRs were closed without merging because the tested updates were applied directly to the main branch or became redundant after other merges.
+- There are currently no demonstrated non-bot external contributors with merged PRs. The repository has no stars, forks, or subscribers in the latest repository metadata check.
 - It does not have 100 merged PRs into repositories the maintainer does not own.
 - It is not a listed foundation or language project.
 - No OpenSSF criticality score of 0.4+ has been demonstrated.
@@ -47,7 +49,7 @@ Reassess only when there is real evidence such as independently contributed and 
 
 UniBuddies is a student community initiative focused on improving how students organise and discover academic resources. The community's own estimates indicate a potential reach of approximately 14,000 students across more than 20 colleges and two universities; these figures are project-reported and have not been independently audited.
 
-The open-source Resource Engine is an early prototype intended to reduce fragmentation across resource links and metadata. It provides a searchable local catalogue, subject and institution filters, duplicate detection, and a basic upload/download workflow. File uploads are disabled by default while security safeguards are incomplete. The repository currently has no demonstrated downstream software dependents, package downloads, or external merged contributors.
+The open-source Resource Engine is an early prototype intended to reduce fragmentation across resource links and metadata. It provides a searchable local catalogue, subject and institution filters, duplicate detection, and upload/download handlers that are disabled by default and require explicit local-development opt-in. The repository currently has no demonstrated downstream software dependents, package downloads, or external human merged contributors.
 
 This section is a factual draft, not evidence of qualification for the Ecosystem Impact Track. Update it only when independently verifiable usage and contribution evidence exists.
 
@@ -65,6 +67,24 @@ I would use Claude as an engineering assistant for this open-source project: rev
 - Disabled unauthenticated link submissions, file uploads, and file downloads by default; local writes and file access require explicit opt-in.
 - Added five fictional, metadata-only demo records and an idempotent seed command.
 - Corrected and tested binary-signature checks and added download `nosniff` response headers.
-- GitHub Actions passed on the latest application-code commit.
+- GitHub Actions passed on the latest application-code, synthetic-seed, and dependency-update commits checked on 21 December 2026.
+- GitHub's repository metadata reports the root license as SPDX `MIT`.
+- Four automated Dependabot pull requests have been merged; they are not counted as independent human contributions.
 
 These are project preparation steps, not evidence that external contributors have joined or that students have used the prototype.
+
+
+## Submission checklist — applicant must verify personally
+
+Before signing in and submitting, the individual applicant must personally confirm:
+- The GitHub account is in good standing and its age is accurately reflected.
+- They satisfy the age and geographic/legal eligibility requirements.
+- They are not excluded by the Anthropic relationship or household restrictions.
+- The public commits and claimed work are accurately represented.
+- A qualifying track is actually supported by evidence at submission time.
+
+The programme is an individual subscription. Do not apply on behalf of UniBuddies as an organisation, submit duplicate applications, or describe AI-generated repository changes as independent human contributions.
+
+## Current verdict
+
+**Application pack prepared; submission intentionally held.** The current evidence does not support a clear qualification track. An application under Ecosystem Impact would be weak because this is a newly created prototype with no demonstrated software dependents, meaningful open-source ecosystem usage, or independent external contributor base. The reported student community reach is relevant project context, but does not establish that the open-source software itself is meaningfully depended on.
