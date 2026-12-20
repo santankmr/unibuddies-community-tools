@@ -48,17 +48,32 @@ def home():
     return """<!doctype html><html><head><title>UniBuddies Resource Engine</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>body{font:16px system-ui;max-width:900px;margin:40px auto;padding:0 18px;color:#172033}
-    input,button{padding:10px;margin:4px;border:1px solid #ccd2dc;border-radius:8px}
-    button{background:#172033;color:white;cursor:pointer}li{padding:8px 0;border-bottom:1px solid #eee}
-    .muted{color:#667085}</style></head><body><h1>UniBuddies Resource Engine</h1>
-    <p class="muted">A prototype catalogue for shared academic resources.</p>
-    <input id="q" placeholder="Search notes, subjects, courses..." size="36"><button onclick="search()">Search</button>
-    <ul id="results"></ul><script>
+    input,textarea,button{box-sizing:border-box;padding:10px;margin:4px 0;border:1px solid #ccd2dc;border-radius:8px;max-width:100%}
+    input,textarea{width:100%}button{background:#172033;color:white;cursor:pointer;padding:10px 16px}
+    section{border:1px solid #e4e7ec;border-radius:12px;padding:18px;margin:22px 0}
+    li{padding:8px 0;border-bottom:1px solid #eee}.muted{color:#667085}#status{min-height:24px}</style></head><body>
+    <h1>UniBuddies Resource Engine</h1><p class="muted">A prototype catalogue for shared academic resources.</p>
+    <section><h2>Find resources</h2><input id="q" placeholder="Search notes, subjects, courses...">
+    <button type="button" onclick="search()">Search</button><ul id="results"></ul></section>
+    <section><h2>Share a resource</h2><form id="upload">
+    <label>Title<input name="title" required maxlength="200"></label>
+    <label>Description<textarea name="description" rows="2"></textarea></label>
+    <label>Subject<input name="subject"></label><label>Institution<input name="institution"></label>
+    <label>Course<input name="course"></label><label>Semester<input name="semester"></label>
+    <label>Source channel<input name="source_channel" placeholder="e.g. Telegram, WhatsApp, Drive"></label>
+    <label>File (PDF, Office document, CSV, TXT or image; max 25 MB)<input name="file" type="file" required></label>
+    <button type="submit">Upload resource</button></form><p id="status" class="muted" role="status"></p></section>
+    <script>
+    function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
     async function search(){const q=document.getElementById('q').value;const r=await fetch('/api/resources?q='+encodeURIComponent(q));const d=await r.json();
-    document.getElementById('results').innerHTML=d.map(x=>'<li><b>'+esc(x.title)+'</b><br>'+esc(x.description||'')+
-    (x.url?'<br><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open resource</a>':'')+
-    (x.filename?'<br><a href="/api/resources/'+x.id+'/download">Download '+esc(x.filename)+'</a>':'')+'</li>').join('')||'<li>No resources found.</li>';}
-    function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}search();
+    document.getElementById('results').innerHTML=d.map(x=>'<li><b>'+esc(x.title)+'</b><br>'+esc(x.description)+
+    (x.url?'<br><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Open resource</a>':'')+
+    (x.filename?'<br><a href="/api/resources/'+Number(x.id)+'/download">Download '+esc(x.filename)+'</a>':'')+'</li>').join('')||'<li>No resources found.</li>';}
+    document.getElementById('upload').addEventListener('submit',async event=>{event.preventDefault();const status=document.getElementById('status');
+    status.textContent='Uploading...';try{const response=await fetch('/api/resources/upload',{method:'POST',body:new FormData(event.target)});
+    const result=await response.json();if(!response.ok)throw new Error(result.detail||'Upload failed');
+    status.textContent='Resource uploaded successfully.';event.target.reset();await search();}
+    catch(error){status.textContent=error.message;}});search();
     </script></body></html>"""
 
 @app.get("/api/resources")
