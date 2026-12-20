@@ -1,4 +1,5 @@
 import hashlib
+from contextlib import asynccontextmanager
 import os
 import re
 import uuid
@@ -40,12 +41,14 @@ def validate_file_content(extension: str, data: bytes) -> bool:
         return b"\x00" not in data
     return False
 
-app = FastAPI(title="UniBuddies Resource Engine", version="0.1.0")
-
-@app.on_event("startup")
-def startup():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
     initialise()
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    yield
+
+
+app = FastAPI(title="UniBuddies Resource Engine", version="0.1.0", lifespan=lifespan)
 
 class ResourceLink(BaseModel):
     title: str
@@ -65,7 +68,11 @@ def resource_dict(row):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "service": "unibuddies-resource-engine"}
+    return {
+        "status": "ok",
+        "service": "unibuddies-resource-engine",
+        "uploads_enabled": UPLOADS_ENABLED,
+    }
 
 @app.get("/", response_class=HTMLResponse)
 def home():
@@ -79,7 +86,7 @@ def home():
     <h1>UniBuddies Resource Engine</h1><p class="muted">A prototype catalogue for shared academic resources.</p>
     <section><h2>Find resources</h2><input id="q" placeholder="Search notes, subjects, courses...">
     <button type="button" onclick="search()">Search</button><ul id="results"></ul></section>
-    <section><h2>Share a resource</h2><form id="upload">
+    <section><h2>Share a resource</h2><p class="muted">File uploads are disabled by default and should only be enabled for isolated local testing.</p><form id="upload">
     <label>Title<input name="title" required maxlength="200"></label>
     <label>Description<textarea name="description" rows="2"></textarea></label>
     <label>Subject<input name="subject"></label><label>Institution<input name="institution"></label>
