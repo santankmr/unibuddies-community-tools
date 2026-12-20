@@ -5,10 +5,10 @@ Open-source tools for organising and discovering academic resources shared by st
 ## Resource Engine (prototype)
 
 The first component is a lightweight resource catalogue. It supports:
-- Adding resources by external link or file upload
+- Adding resources by external link or file upload (uploads are disabled by default)
 - Searching titles, descriptions and course metadata
 - Filtering by subject, institution and source channel
-- Downloading uploaded files
+- Downloading uploaded files in explicitly enabled local test environments
 - Recording file hashes to detect duplicate uploads
 
 This is an early proof of concept, not a production student platform.
@@ -24,6 +24,8 @@ uvicorn app.main:app --reload
 
 Open http://127.0.0.1:8000.
 
+File uploads are disabled by default. For isolated local development only, set `UNIBUDDIES_ENABLE_UPLOADS=true` before starting the app. Do not enable unauthenticated uploads on an internet-facing service.
+
 ## Tests
 
 ```bash
@@ -31,9 +33,13 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-## Controlled pilot\n\nSee [the controlled student pilot protocol](docs/CONTROLLED_PILOT.md). The current prototype is for local, controlled evaluation only; it is not approved for public deployment or student file uploads.\n\n## Project status
+## Controlled pilot
 
-Implemented in this prototype: local SQLite catalogue, resource link creation, uploads, downloads, basic search and filters, API health check, and automated tests.
+See [the controlled student pilot protocol](docs/CONTROLLED_PILOT.md). The current prototype is for local, controlled evaluation only; it is not approved for public deployment or student file uploads.
+
+## Project status
+
+Implemented in this prototype: local SQLite catalogue, resource link creation, upload and download handlers (uploads disabled by default), basic search and filters, API health check, and automated tests.
 
 Not implemented: authentication, permissions, malware scanning, cloud storage, Telegram/WhatsApp integrations, Google Drive sync, production backups, or production deployment. Do not use this prototype to store sensitive or private student information.
 
