@@ -1,39 +1,42 @@
-# Claude for Open Source — Final Application Copy
+# Claude for Open Source — Form Answers
 
-Application portal: https://claude.com/open-source-max  
-Programme overview: https://claude.com/contact-sales/claude-for-oss  
-Official Terms: https://www.anthropic.com/claude-for-oss-terms
+Official application: https://claude.com/contact-sales/claude-for-oss
 
-**Recommended application route:** Request discretionary consideration under the Ecosystem Impact Track. Do not select or claim a numeric Maintainer Track threshold that is not evidenced.
+## Applicant setup
 
-## GitHub account and repository fields
-
-- GitHub handle: `santankmr`
+- Applicant: Santan Kumar
+- GitHub account to authenticate with: `santankmr` (the older account that owns this repository)
 - Repository: https://github.com/santankmr/unibuddies-community-tools
-- Licence: MIT (recognised by GitHub)
-- Account age: the existing account was reported as created on 28 January 2024; confirm it remains in good standing when signing in.
-- Use the email associated with the GitHub account for the application and activation email.
+- Licence: MIT (GitHub-recognised)
+- Email field: use the email for the existing Claude account. The programme page says programme updates are sent to the email on the selected GitHub account.
 
-## Form field: Tell us about the project's reach and impact
+## Form question 1 — Tell us about the project's reach and impact
 
-UniBuddies is an education-focused student community initiative built around a practical problem: academic resources are shared across many disconnected channels, making useful notes, previous-year question papers, study material and course resources difficult to discover, organise and reuse.
+UniBuddies is an education-focused student community initiative built around a practical problem: academic resources are spread across messaging groups, websites and shared drives, making notes, previous-year question papers, study material and course resources difficult to discover, organise and reuse.
 
-The existing UniBuddies community has a project-reported potential reach of approximately 14,000 students across more than 20 colleges and two universities. These are community estimates, not independently audited active-user or software-adoption figures. The initiative has developed around students' real resource-sharing needs and uses existing community channels, including its website, messaging communities and shared drives.
+The UniBuddies community has a project-reported potential reach of approximately 14,000 students across more than 20 colleges and two universities. These are community estimates, not independently audited active-user figures or a claim that every student uses the software.
 
-I am building UniBuddies Community Tools as an open-source software foundation for this initiative. The first component, the Resource Engine, is a public MIT-licensed prototype with a searchable local catalogue, subject and institution filters, resource metadata, duplicate-file detection, API endpoints, automated tests and synthetic demo data. The repository also includes contributor guidance, security documentation and a controlled-pilot plan. Resource submissions and file access are disabled by default while security safeguards are incomplete.
+I maintain UniBuddies Community Tools, a public MIT-licensed project intended to turn this community need into reusable open-source software for student groups and universities. Its first component, the Resource Engine, is an early working prototype with a searchable local catalogue, subject and institution filters, structured metadata, duplicate-file detection, API endpoints, automated tests and synthetic demo data. The repository also includes contributor guidance, security documentation and a controlled-pilot protocol. Resource submissions and file access are disabled by default while production safeguards are incomplete.
 
-Our ambition is to make the underlying tools reusable beyond one student group: a modular resource layer that universities, student societies and education communities can adapt for their own resource catalogues and, over time, approved integrations, document workflows and AI-assisted discovery.
+The gap we are addressing is the lack of lightweight, adaptable tooling for collecting, organising and finding academic resources across fragmented student channels. Our longer-term ambition is to make this a modular foundation that other universities and education communities can adapt for resource discovery, approved integrations, workflow automation and document services.
 
-I am requesting discretionary consideration rather than claiming that the project currently meets the programme's numerical maintainer or contributor thresholds. The software is at an early stage: it has not yet demonstrated downstream software dependents, public package downloads, or external human contributors with merged pull requests, and a student pilot has not yet been completed. The community's reported reach should not be confused with verified software adoption. I believe the initiative is worth evaluating because it starts with a real education-community need and has a path toward reusable open-source tools for a broader university ecosystem.
+The software repository is newly published and does not yet have verified package downloads, downstream software dependents or external human contributors with merged pull requests. I am not claiming the published numerical maintainer or contributor thresholds. I am asking for discretionary consideration based on the real education-community problem, the reported community reach, and the potential for the open-source tools to become reusable across universities.
 
-## Form field: How will you use the subscription for your project?
+## Form question 2 — How will you use the subscription for your project?
 
-I would use Claude personally as my day-to-day engineering partner to take UniBuddies Community Tools from a working prototype toward a secure, modular and maintainable open-source platform. The immediate priorities are architecture review, authentication and role-based access, secure file handling, malware-scanning integration, privacy safeguards, accessibility and stronger automated testing.
+I would use Claude and Claude Code as my personal engineering partner to move UniBuddies Community Tools from an early prototype toward a secure, modular and maintainable open-source platform. I would use it for architecture and threat-model reviews, debugging, refactoring, test generation, code review and technical documentation, while reviewing and testing every change before it is merged.
 
-I would then use Claude to help build and validate modular integrations for approved resource sources, improve metadata extraction and AI-assisted tagging, develop more useful search and discovery workflows, and design document-generation capabilities that could support university-specific use cases. I would use Claude Code and the conversational tools to understand unfamiliar code, investigate bugs, review pull requests, write tests, improve technical documentation and maintain a clear public roadmap.
+The first engineering priorities are authentication and role-based access, secure resource permissions, malware-scanning integration, safe file storage, backups, retention and privacy controls. I would then build modular connectors for approved resource sources, improve metadata extraction and search, and explore AI-assisted tagging, academic discovery, workflow automation and document-generation tools for university use cases.
 
-My goal for the six-month period would be to deliver a safer Resource Engine, documented integration interfaces, a reliable test suite, and a properly controlled evaluation with consenting students or university partners. I would review and test generated changes, keep the work public under the project's open-source licence, and invite independent developers to contribute. I understand the subscription is individual and non-transferable; I would use it myself as the maintainer and would not share account access.
+My six-month objective is to deliver a safer Resource Engine, documented integration interfaces, stronger automated tests and a controlled evaluation with consenting students or university partners. I want the resulting tools to remain open source and useful to other education communities, with a clear contribution process for independent developers.
 
-## Submission notes for the applicant
+## Optional field — Other info
 
-This is a good-faith discretionary request, not a claim that a published numerical threshold has been met. Anthropic makes the final decision in its discretion. Before submitting, personally confirm all general eligibility conditions, including age, supported legal residence, GitHub account good standing and age, recent public activity, OSI-licensed project contribution, and the Anthropic employee/contractor/household exclusion. Submit once only.
+I am applying as an individual maintainer of a public MIT-licensed project. The community reach figures above are project-reported estimates and should not be interpreted as verified software adoption. The software is at an early stage, and I am not claiming package-download, dependent-repository or external-contributor thresholds that have not yet been demonstrated. I would appreciate discretionary consideration of the initiative's education-focused purpose and its potential to develop into reusable open-source infrastructure for student communities and universities.
+
+## Important application checks
+
+- Authenticate through the older `santankmr` GitHub account and select the UniBuddies repository.
+- Use the email linked to the existing Claude account in the form's email field; confirm that the selected GitHub account's email is accessible for programme communication.
+- Confirm Anthropic's age, supported-location, account-standing, recent-activity and exclusion conditions personally.
+- Submit only once. Anthropic's programme page describes the numeric tracks and invites discretionary applications from maintainers whose projects are depended on by the ecosystem. This project is being presented as a discretionary request, not as a claim that a numeric threshold has been met.
