@@ -12,6 +12,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(database, "DB_PATH", tmp_path / "test.db")
     monkeypatch.setattr(main, "UPLOAD_DIR", tmp_path / "uploads")
     monkeypatch.setattr(main, "UPLOADS_ENABLED", True)
+    monkeypatch.setattr(main, "LINK_SUBMISSIONS_ENABLED", True)
     with TestClient(main.app) as test_client:
         yield test_client
 
@@ -162,3 +163,24 @@ def test_binary_signatures_are_interpreted_correctly():
     assert not main.validate_file_content(".jpg", b"\\xff\\xd8\\xff")
     assert main.validate_file_content(".docx", b"PK\x03\x04package")
     assert not main.validate_file_content(".docx", b"PK\\x03\\x04package")
+
+
+def test_link_submissions_are_disabled_by_default(monkeypatch, tmp_path):
+    monkeypatch.setattr(database, "DB_PATH", tmp_path / "links-disabled.db")
+    monkeypatch.setattr(main, "LINK_SUBMISSIONS_ENABLED", False)
+    with TestClient(main.app) as client:
+        response = client.post(
+            "/api/resources",
+            json={"title": "Blocked link", "url": "https://example.com"},
+        )
+    assert response.status_code == 503
+
+
+def test_home_explains_uploads_are_disabled_by_default(monkeypatch, tmp_path):
+    monkeypatch.setattr(database, "DB_PATH", tmp_path / "home-disabled.db")
+    monkeypatch.setattr(main, "UPLOADS_ENABLED", False)
+    with TestClient(main.app) as client:
+        response = client.get("/")
+    assert response.status_code == 200
+    assert "File uploads are disabled in this environment." in response.text
+    assert '<form id="upload" hidden>' in response.text
