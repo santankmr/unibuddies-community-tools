@@ -3,15 +3,18 @@
 ## Phase 1 — Resource Engine prototype
 - [x] Searchable resource catalogue
 - [x] Link-based resource submission
-- [x] File upload and download
+- [x] File upload and download handlers (disabled by default)
 - [x] Basic filters and automated tests
 - [x] CI workflow and project documentation
 
 ## Phase 2 — Validation and safety
-- [x] Prepare a controlled pilot protocol\n- [ ] Test with a small group of consenting students
+- [x] Prepare a controlled pilot protocol
+- [x] Add basic file-signature checks (not malware scanning)
+- [x] Disable file uploads by default
+- [ ] Test with a small group of consenting students using synthetic/public demo resources
 - [ ] Gather feedback on search and metadata
 - [ ] Add authentication and role-based access
-- [x] Add basic file-signature checks (not malware scanning)\n- [ ] Add malware scanning and remaining upload safeguards
+- [ ] Add malware scanning and remaining upload safeguards
 - [ ] Define retention, takedown and privacy processes
 
 ## Phase 3 — Integrations
