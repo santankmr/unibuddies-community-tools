@@ -123,3 +123,21 @@ def test_missing_resource_returns_404(client):
 def test_missing_upload_returns_404(client):
     response = client.get("/api/resources/9999/download")
     assert response.status_code == 404
+
+def test_reject_file_with_mismatched_content(client):
+    response = client.post(
+        "/api/resources/upload",
+        data={"title": "Fake PDF"},
+        files={"file": ("fake.pdf", io.BytesIO(b"this is not a PDF"), "application/pdf")},
+    )
+    assert response.status_code == 415
+    assert "content does not match" in response.json()["detail"]
+
+
+def test_accept_utf8_text_file(client):
+    response = client.post(
+        "/api/resources/upload",
+        data={"title": "Study notes"},
+        files={"file": ("notes.txt", io.BytesIO("Semester notes".encode()), "text/plain")},
+    )
+    assert response.status_code == 200
