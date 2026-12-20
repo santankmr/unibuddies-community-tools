@@ -6,7 +6,7 @@ Evaluate whether the Resource Engine makes it easier for students to find and sh
 
 ## Current go / no-go decision
 
-**NO-GO for internet-facing or real-document uploads.** The prototype has no authentication or authorisation, no malware scanning, no rate limiting, and no production storage or backup controls. Basic file-signature checks are not a security boundary.
+**NO-GO for internet-facing or real-document uploads.** The prototype has no authentication or authorisation, no malware scanning, no rate limiting, and no production storage or backup controls. Link submissions, uploads, and downloads are disabled by default; local-only opt-in flags exist for development. Basic file-signature checks are not a security boundary.
 
 Until those controls are implemented and reviewed, do not:
 - Deploy the app to a public URL.
