@@ -35,7 +35,7 @@ Anthropic may discount trivial, duplicative, automated, or otherwise inconsisten
 - No OpenSSF criticality score of 0.4+ has been demonstrated.
 - UniBuddies community reach is project-reported at approximately 14,000 students across 20+ colleges and two universities. These figures have not been independently audited. They describe the student community, not software dependents, package downloads, or proven open-source ecosystem dependency.
 
-The 46 current commits are attributed to the repository owner account, but the code and documentation have been developed with substantial AI assistance under the project owner's direction. This should not be misrepresented as a record of independently authored human code contributions. Anthropic's terms say automated or insubstantial activity may be discounted.
+The current commit history is attributed to the repository-owner account rather than a group of external contributors. The code and documentation have been developed with substantial AI assistance under the project owner's direction. This should not be misrepresented as a record of independently authored human code contributions. Anthropic's terms say automated or insubstantial activity may be discounted.
 
 ## Honest application decision
 
@@ -62,7 +62,7 @@ I would use Claude as an engineering assistant for this open-source project: rev
 - Added contribution guidelines, issue forms, and a pull request template.
 - Added three scoped public issues for synthetic demo data, accessibility, and access-control architecture.
 - Corrected the full MIT license text; GitHub now identifies the repository as SPDX MIT.
-- Disabled unauthenticated file uploads by default; uploads require explicit local opt-in.
+- Disabled unauthenticated link submissions, file uploads, and file downloads by default; local writes and file access require explicit opt-in.
 - Corrected and tested binary-signature checks and added download `nosniff` response headers.
 - GitHub Actions passed on the latest application-code commit.
 
